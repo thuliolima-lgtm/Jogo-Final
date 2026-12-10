@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://b31p8g6q7obo4"]
+
+[ext_resource type="Script" uid="uid://cj68lbltphrd0" path="res://menu.gd" id="1"]
+
+[ext_resource type="Script" path="res://editor_preview.gd" id="editor_preview"]
+[ext_resource type="Script" path="res://editor_marker.gd" id="editor_marker"]
+[ext_resource type="Script" path="res://editor_only_control.gd" id="editor_only_control"]
+
+[node name="Menu" type="Control" unique_id=717432912]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Interface" type="Control" parent="." unique_id=1170593391]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EditorPreview" type="Node2D" parent="."]
+position = Vector2(20, 20)
+script = ExtResource("editor_preview")
+
+[node name="Mundo" type="Node2D" parent="EditorPreview"]
+
+[node name="Fase1_IlhaDaCaveira" type="Node2D" parent="EditorPreview/Mundo"]
+
+[node name="Terreno" type="Node2D" parent="EditorPreview/Mundo/Fase1_IlhaDaCaveira"]
+
+[node name="Obstaculos" type="Node2D" parent="EditorPreview/Mundo/Fase1_IlhaDaCaveira"]
+
+[node name="Tesouro" type="Node2D" parent="EditorPreview/Mundo/Fase1_IlhaDaCaveira"]
+
+[node name="Fase2_IlhaDoVulcao" type="Node2D" parent="EditorPreview/Mundo"]
+
+[node name="Terreno" type="Node2D" parent="EditorPreview/Mundo/Fase2_IlhaDoVulcao"]
+
+[node name="Obstaculos" type="Node2D" parent="EditorPreview/Mundo/Fase2_IlhaDoVulcao"]
+
+[node name="Tesouro" type="Node2D" parent="EditorPreview/Mundo/Fase2_IlhaDoVulcao"]
+
+[node name="Entidades" type="Node2D" parent="EditorPreview/Mundo"]
+
+[node name="Montaria" type="Node2D" parent="EditorPreview/Mundo/Entidades"]
+
+[node name="Personagem" type="Marker2D" parent="EditorPreview/Mundo/Entidades"]
+position = Vector2(430, 420)
+script = ExtResource("editor_marker")
+tipo = "Personagem"
+
+[node name="Pato" type="Marker2D" parent="EditorPreview/Mundo/Entidades/Montaria"]
+position = Vector2(500, 450)
+script = ExtResource("editor_marker")
+tipo = "Pato"
+
+[node name="Inimigos" type="Node2D" parent="EditorPreview/Mundo/Entidades"]
+
+[node name="Guarda01" type="Marker2D" parent="EditorPreview/Mundo/Entidades/Inimigos"]
+position = Vector2(300, 300)
+script = ExtResource("editor_marker")
+tipo = "Inimigo"
+
+[node name="Guarda02" type="Marker2D" parent="EditorPreview/Mundo/Entidades/Inimigos"]
+position = Vector2(610, 320)
+script = ExtResource("editor_marker")
+tipo = "Inimigo"
+
+[node name="Guarda03" type="Marker2D" parent="EditorPreview/Mundo/Entidades/Inimigos"]
+position = Vector2(620, 520)
+script = ExtResource("editor_marker")
+tipo = "Inimigo"
+
+[node name="Guarda04" type="Marker2D" parent="EditorPreview/Mundo/Entidades/Inimigos"]
+position = Vector2(370, 570)
+script = ExtResource("editor_marker")
+tipo = "Inimigo"
+
+[node name="Guarda05" type="Marker2D" parent="EditorPreview/Mundo/Entidades/Inimigos"]
+position = Vector2(510, 250)
+script = ExtResource("editor_marker")
+tipo = "Inimigo"
+
+[node name="Guarda06" type="Marker2D" parent="EditorPreview/Mundo/Entidades/Inimigos"]
+position = Vector2(250, 460)
+script = ExtResource("editor_marker")
+tipo = "Inimigo"
+
+[node name="FragmentosMapa" type="Node2D" parent="EditorPreview/Mundo/Entidades"]
+
+[node name="Fragmento01" type="Marker2D" parent="EditorPreview/Mundo/Entidades/FragmentosMapa"]
+position = Vector2(350, 270)
+script = ExtResource("editor_marker")
+tipo = "Fragmento"
+
+[node name="Fragmento02" type="Marker2D" parent="EditorPreview/Mundo/Entidades/FragmentosMapa"]
+position = Vector2(550, 480)
+script = ExtResource("editor_marker")
+tipo = "Fragmento"
+
+[node name="Fragmento03" type="Marker2D" parent="EditorPreview/Mundo/Entidades/FragmentosMapa"]
+position = Vector2(280, 430)
+script = ExtResource("editor_marker")
+tipo = "Fragmento"
+
+[node name="Fragmento04" type="Marker2D" parent="EditorPreview/Mundo/Entidades/FragmentosMapa"]
+position = Vector2(570, 390)
+script = ExtResource("editor_marker")
+tipo = "Fragmento"
+
+[node name="Fragmento05" type="Marker2D" parent="EditorPreview/Mundo/Entidades/FragmentosMapa"]
+position = Vector2(450, 570)
+script = ExtResource("editor_marker")
+tipo = "Fragmento"
+
+[node name="Fragmento06" type="Marker2D" parent="EditorPreview/Mundo/Entidades/FragmentosMapa"]
+position = Vector2(650, 430)
+script = ExtResource("editor_marker")
+tipo = "Fragmento"
+
+[node name="MarcadorTesouro" type="Marker2D" parent="EditorPreview/Mundo/Fase1_IlhaDaCaveira/Tesouro"]
+position = Vector2(450, 210)
+script = ExtResource("editor_marker")
+tipo = "Tesouro"
+
+[node name="ShadowBox" type="PanelContainer" parent="."]
+position = Vector2(920, 150)
+size = Vector2(390, 610)
+script = ExtResource("editor_only_control")
+
+[node name="PainelLateral" type="VBoxContainer" parent="ShadowBox"]
+layout_mode = 2
+
+[node name="TituloPainel" type="Label" parent="ShadowBox/PainelLateral"]
+layout_mode = 2
+text = "SHADOWBOX — AVENTURA"
+horizontal_alignment = 1
+
+[node name="VidaPersonagem" type="Label" parent="ShadowBox/PainelLateral"]
+layout_mode = 2
+text = "PERSONAGEM: ♥ ♥ ♥"
+
+[node name="VidaPato" type="Label" parent="ShadowBox/PainelLateral"]
+layout_mode = 2
+text = "PATO: ♥ ♥ ♥ ♥ ♥"
+
+[node name="Separador" type="HSeparator" parent="ShadowBox/PainelLateral"]
+layout_mode = 2
+
+[node name="Objetivos" type="Label" parent="ShadowBox/PainelLateral"]
+layout_mode = 2
+text = "OBJETIVOS\n• Derrote os guardas\n• Colete fragmentos\n• Revele o X do tesouro\n• Cave no local correto"
+
+[node name="Legenda" type="Label" parent="ShadowBox/PainelLateral"]
+layout_mode = 2
+text = "MAPA\n• Pirata: jogador\n• Pato: montaria\n• Vermelho: inimigos\n• Pergaminho: fragmentos\n• X: tesouro (bloqueado)"
+
+[node name="HUDPreview" type="PanelContainer" parent="."]
+position = Vector2(920, 55)
+size = Vector2(390, 75)
+script = ExtResource("editor_only_control")
+
+[node name="HUDLabel" type="Label" parent="HUDPreview"]
+layout_mode = 2
+text = "HUD  |  FASE 1 — ILHA DA CAVEIRA  |  PONTOS: 000"
+horizontal_alignment = 1
+vertical_alignment = 1
+

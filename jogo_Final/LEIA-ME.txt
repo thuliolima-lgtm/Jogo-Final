@@ -1,0 +1,102 @@
+JOGO_Finak - CAÇA AO TESOURO - GODOT 4.x
+
+COMO ABRIR
+1. Extraia o ZIP.
+2. Abra o Godot 4 e importe o arquivo project.godot.
+3. Execute o projeto com F6/F5.
+
+FLUXO
+- Menu -> apresentação da Fase 1 -> jogo.
+- A cena de desembarque do navio foi removida.
+- As fases seguintes mantêm a tela de apresentação original.
+
+ORGANIZAÇÃO
+- menu.tscn / menu.gd: menu inicial.
+- fase.tscn / fase.gd: apresentação das fases.
+- jogo.tscn / jogo.gd: HUD, mapa, ShadowBox, coordenadas, pistas e jogabilidade.
+- personagem.gd: personagem pirata e animações.
+- mapa.gd: mundo aberto 2D, câmera que acompanha o pirata, mar, ilha, trilhas, vegetação e exploração livre.
+- pato.gd: pato com camisa e bandeira do Corinthians.
+- game.gd: estado global, transições e estilos.
+- fim.tscn / fim.gd: encerramento.
+
+MOVIMENTAÇÃO
+- Use W/A/S/D ou as setas para caminhar livremente pelo cenário.
+- Na segunda fase, Q/E/Z/C também permitem andar na diagonal.
+- A câmera acompanha o personagem enquanto ele explora a ilha.
+- O mini mapa do pergaminho mostra a ilha e o X vermelho do tesouro.
+- Os botões direcionais continuam disponíveis para deslocamentos curtos.
+
+TESTE
+O ZIP foi recriado e sua integridade foi verificada. Não foi possível executar o projeto no motor Godot neste ambiente.
+
+
+ATUALIZACAO - COMBATE NA ILHA DO VULCAO
+- Na fase 2 aparecem quatro inimigos de pedra com olhos de lava.
+- Aproxime-se e pressione X para atacar.
+- A pe, cada inimigo precisa de dois golpes.
+- Montado no pato, o jogador corre mais rapido e causa o dobro de dano.
+- Pressione E perto do pato para montar; pressione E novamente para descer.
+- O minimapa da fase 2 usa tema vulcanico.
+
+
+ATUALIZAÇÃO DE COMBATE
+- Na Ilha do Vulcão, quatro inimigos aparecem próximos ao jogador para ficarem visíveis.
+- Os inimigos se movimentam e perseguem o jogador quando ele entra no raio de alerta.
+- Pressione X perto de um inimigo para atacar. O pirata possui animação de golpe com a espada.
+- Os inimigos têm animação de movimento, olhos de lava, barra de vida e efeito visual ao receber dano.
+- A pé, cada golpe causa 1 de dano. Montado no pato, cada golpe causa 2 de dano e o jogador se movimenta mais rápido.
+- Cada inimigo tem 3 pontos de vida: são necessários 3 golpes a pé ou 2 golpes montado no pato.
+
+
+ATUALIZACAO DE DIFICULDADE:
+- A Ilha do Vulcao agora tem seis guardas, cada um com quatro pontos de vida.
+- Os guardas perseguem o jogador e causam dano ao alcança-lo.
+- O jogador tem tres vidas exibidas no canto superior esquerdo e um breve periodo de protecao apos receber dano.
+- O jogo inicia em tela cheia.
+
+ATUALIZAÇÃO - GUARDAS NAS DUAS FASES E PATO COM VIDA
+- Ilha da Caveira: 4 guardas protegem o tesouro, cada um com 3 pontos de vida.
+- Ilha do Vulcão: 6 guardas mais fortes protegem o tesouro, cada um com 4 pontos de vida.
+- Os guardas perseguem o jogador quando ele entra na área protegida e atacam ao chegar perto.
+- O tesouro só pode ser cavado depois que todos os guardas da rodada forem derrotados.
+- A tecla X ataca os guardas nas duas fases.
+- Montado no pato, o jogador causa 3 pontos de dano por golpe; a pé, causa 1.
+- O pato possui 5 corações. Os ataques dos guardas retiram corações; quando acabam, o pato morre e o jogador perde os bônus de velocidade e dano.
+- O HUD mostra os corações do pato enquanto o jogador está montado.
+
+
+Atualização de objetivo e itens do mapa:
+- O X do tesouro fica escondido no mapa principal e no minimapa no início da rodada.
+- Cada inimigo derrotado deixa cair um fragmento de mapa visível no chão.
+- O jogador precisa caminhar até cada fragmento para recolhê-lo.
+- Depois de derrotar todos os guardas e recolher todos os fragmentos, o mapa fica completo e o X do tesouro aparece.
+- Só então é possível cavar e concluir a rodada.
+
+
+ATUALIZAÇÃO DE ORGANIZAÇÃO INTERNA (SEM ALTERAR A JOGABILIDADE)
+- A árvore da cena jogo.tscn foi organizada em Mundo, Fase1_IlhaDaCaveira,
+  Fase2_IlhaDoVulcao e Entidades.
+- Cada fase possui grupos Terreno, Obstaculos e Tesouro.
+- Entidades contém Personagem1, Montaria/Pato, Inimigos/Guarda01..06 e
+  FragmentosMapa/Fragmento01..06.
+- Os Marker2D são referências de cena sincronizadas com as posições que o
+  mapa já desenhava. A aparência, controles, combate, pistas, vidas, pato,
+  fragmentos, tesouro, HUD e transições continuam usando a lógica original.
+- O mapa continua sendo renderizado por mapa.gd; a organização em nós não
+  altera o visual nem a lógica da partida.
+
+ATUALIZAÇÃO — VISUALIZAÇÃO DA ÁRVORE NO EDITOR GODOT
+
+Ao abrir menu.tscn ou jogo.tscn na aba 2D, a pré-visualização do editor mostra:
+- Ilha da Caveira com água, praia, vegetação, rochas e trilha;
+- Personagem, pato, seis guardas e seis fragmentos como nós separados;
+- Marcador de tesouro na árvore da fase;
+- HUD e painel ShadowBox com vida e objetivos.
+
+Esses elementos ficam agrupados em EditorPreview > Mundo > Fase1/Fase2/Entidades.
+A pré-visualização usa scripts @tool e é exclusiva do editor: ela se oculta durante a execução,
+para não cobrir o jogo nem alterar a lógica, os controles, o combate ou as fases.
+
+Para conferir: abra menu.tscn (ou jogo.tscn), selecione a aba 2D e use "Enquadrar tudo"
+atalho F para enquadrar os elementos, se necessário. Execute normalmente com F6/F5.
